@@ -1,0 +1,23 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing build dependencies..."
+
+  build:
+    commands:
+      - echo "Validating web application files..."
+      - test -f index.html
+      - test -f appspec.yml
+      - test -f scripts/start-server.sh
+      - test -f scripts/stop-server.sh
+
+  post_build:
+    commands:
+      - echo "Build completed successfully."
+
+artifacts:
+  files:
+    - '**/*'
